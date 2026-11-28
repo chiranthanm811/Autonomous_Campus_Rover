@@ -1,8 +1,13 @@
 # Autonomous Campus Rover (v2.0)
 
-**An autonomous 4WD ESP32 indoor delivery rover engineered to navigate campus corridors, single-wall open lobbies, and multi-branch classroom wings without expensive LiDAR or onboard companion GPUs.**
+**A low-cost 4WD ESP32 indoor delivery robot built to navigate campus corridors, open single-wall lobbies, and multi-branch classroom wings without LiDAR or onboard companion computers.**
 
-By splitting real-time safety reflexes onboard an **ESP32 DevKit V1** from offboard **Python map graph planning & web dispatching** over low-latency Wi-Fi UDP, the platform achieves reliable indoor navigation using rugged 1000 RPM geared motors, four ultrasonic rangefinders, dual panning servos, four corner cliff sensors, and a 6-DOF MPU6050 IMU on a custom single-board MDF chassis.
+## Overview
+
+Traditional indoor mobile robots rely on expensive rotating LiDAR scanners and power-hungry single-board computers (like Jetson or Raspberry Pi). **Autonomous Campus Rover** replaces that hardware overhead with a lightweight **dual-layer architecture**:
+
+- **Real-Time ESP32 Controller (`100 Hz` safety loop):** Runs onboard the rover (`ESP32 DevKit V1`), driving four `12V 1000 RPM` Johnson geared motors through dual `BTS7960` (`43A`) H-bridge drivers while reading four `HC-SR04` ultrasonic sensors (`2×` on `SG90` panning servos), four downward corner IR cliff sensors, battery voltage (`GPIO 32`), and an `MPU6050` 6-DOF IMU for closed-loop straight-line heading stabilization.
+- **Offboard Python Control & Planning (`20 Hz` Wi-Fi UDP):** Handles wireless keyboard teleoperation and live sensor telemetry (`teleop/keyboard_teleop.py`) today, expanding in Phases 6–7 into floor-graph mapping, A\* classroom routing, and smartphone web/QR dispatching.
 
 ---
 
