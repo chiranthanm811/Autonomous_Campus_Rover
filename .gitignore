@@ -1,0 +1,25 @@
+# Build artifacts & local secrets
+build/
+*.bin
+*.hex
+*.elf
+.archify/
+*.delivery.json
+*.finalize.json
+*.finalize-summary.json
+secrets.h
+firmware/**/secrets.h
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.env
+
+# Editor & OS
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
+.DS_Store
